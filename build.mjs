@@ -52,7 +52,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#c8102e">
+<meta name="theme-color" content="#eef0f3">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/icon.png">
 <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>

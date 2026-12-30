@@ -39,6 +39,12 @@ function page({ path, title, description, body, home = false, head = '', index =
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P2GKKMLX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${attr(title)}</title>
 <meta name="description" content="${attr(description)}">

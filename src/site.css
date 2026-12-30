@@ -137,7 +137,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .toc ul { position: sticky; top: 6rem; list-style: none; margin: 0; padding: 0; font-size: 1rem; }
 .toc a { display: block; padding: .35rem 0; text-decoration: none; line-height: 1.4; }
 .toc a:hover { text-decoration: underline; }
-.prose { max-width: 44rem; }
+.prose { max-width: 44rem; min-width: 0; overflow-wrap: break-word; }
 .prose h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); margin-bottom: 1.5rem; }
 .prose h2 { font-size: 1.5rem; margin-top: 2.75rem; }
 .prose li { margin-top: .5rem; }
@@ -165,5 +165,5 @@ a { color: inherit; text-underline-offset: .2em; }
 	.actions .btn { flex: 1 1 100%; }
 	.toc ul { columns: 1; }
 }
-@media (max-width: 370px) { .top nav a:last-child { display: none; } }
+@media (max-width: 370px) { .top nav a:last-child { display: none; } .top .logo { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }

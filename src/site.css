@@ -93,6 +93,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .chart { position: relative; }
 .chart-mark { position: absolute; left: 35.3%; right: 7.4%; top: 33%; bottom: 14.8%; background: rgb(214 40 40 / .13); border-left: 3px solid #c62828; }
 .chart-note { position: absolute; left: 35.3%; top: 33%; padding: .3rem .75rem; background: #c62828; color: #fff; font-weight: 700; font-size: 1rem; line-height: 1.35; }
+@media (max-width: 1000px) { .chart-note { font-size: .74rem; white-space: nowrap; } }
 .proof figcaption { margin-top: 1rem; max-width: 48rem; }
 .proof figcaption strong { display: block; font-size: 1.2rem; line-height: 1.4; font-weight: 800; }
 
@@ -163,7 +164,7 @@ a { color: inherit; text-underline-offset: .2em; }
 	.toc ul { position: static; columns: 2; }
 }
 @media (max-width: 560px) {
-	.chart-note { position: static; display: block; margin-top: .6rem; }
+	.chart-note { position: static; display: block; margin-top: .6rem; font-size: 1rem; white-space: normal; }
 	.chart-mark { bottom: auto; height: calc((100vw - 2 * var(--pad)) * .217); top: calc((100vw - 2 * var(--pad)) * .1375); }
 	.posts, .facts { grid-template-columns: minmax(0, 1fr); }
 	.crop { height: 32rem; }

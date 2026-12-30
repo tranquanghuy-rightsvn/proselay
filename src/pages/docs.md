@@ -68,7 +68,7 @@ Publish or schedule like any other post. For a post that is already live, a new 
 ## 6. SEO
 
 - The content is normal HTML in the post, so SEO plugins (Yoast SEO, Rank Math) and caching plugins work as usual.
-- FAQ sections automatically get **FAQPage** structured data (JSON-LD), unless the post already uses the Yoast or Rank Math FAQ block. Turn it off with the `scseo_faq_schema` filter.
+- FAQ sections automatically get **FAQPage** structured data (JSON-LD), unless the post already uses the Yoast or Rank Math FAQ block. Turn it off with the `scseo_faq_schema` filter. Google stopped showing FAQ rich results in May 2026, so do not expect an expanded listing there; other services can still read the data.
 - Images from your Media Library get responsive `srcset`, so phones download smaller files.
 
 ## 7. Costs

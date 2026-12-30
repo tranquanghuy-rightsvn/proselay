@@ -84,6 +84,13 @@ a { color: inherit; text-underline-offset: .2em; }
 .ticks { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .7rem; }
 .ticks li { padding-left: 1.9rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b58600' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") 0 .28rem / 1.2rem no-repeat; }
 
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); margin-bottom: 2.5rem; }
+.facts > div { border-top: 3px solid var(--gold); padding-top: 1.25rem; }
+.facts strong { display: block; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.15; letter-spacing: -.025em; font-weight: 800; }
+.proof { margin: 0 0 3rem; }
+.proof img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+.proof figcaption { margin-top: .9rem; }
+
 .cost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .cost dl { margin: 0; }
 .cost dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 2px solid var(--ink); }
@@ -151,7 +158,7 @@ a { color: inherit; text-underline-offset: .2em; }
 	.toc ul { position: static; columns: 2; }
 }
 @media (max-width: 560px) {
-	.posts { grid-template-columns: minmax(0, 1fr); }
+	.posts, .facts { grid-template-columns: minmax(0, 1fr); }
 	.crop { height: 32rem; }
 	.top nav a:first-child { display: none; }
 	.top .logo { font-size: 1.1rem; }

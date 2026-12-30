@@ -165,5 +165,5 @@ a { color: inherit; text-underline-offset: .2em; }
 	.actions .btn { flex: 1 1 100%; }
 	.toc ul { columns: 1; }
 }
-@media (max-width: 370px) { .top nav { visibility: hidden; } }
+@media (max-width: 370px) { .top nav { display: none; } .top .logo { margin-right: auto; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }

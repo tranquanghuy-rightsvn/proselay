@@ -89,7 +89,8 @@ a { color: inherit; text-underline-offset: .2em; }
 .facts strong { display: block; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.15; letter-spacing: -.025em; font-weight: 800; }
 .proof { margin: 0 0 3rem; }
 .proof img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 10px; }
-.proof figcaption { margin-top: .9rem; }
+.proof figcaption { margin-top: 1rem; max-width: 48rem; }
+.proof figcaption strong { display: block; font-size: 1.2rem; line-height: 1.4; font-weight: 800; }
 
 .cost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .cost dl { margin: 0; }

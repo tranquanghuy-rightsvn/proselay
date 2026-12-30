@@ -143,6 +143,11 @@ a { color: inherit; text-underline-offset: .2em; }
 .foot nav { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin-top: 1.25rem; }
 .foot nav a { padding: .45rem 0; text-decoration: none; }
 .foot nav a:hover { text-decoration: underline; }
+.foot nav button { padding: .45rem 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.foot nav button:hover { text-decoration: underline; }
+.consent { position: fixed; z-index: 8; left: 1rem; right: 1rem; bottom: 1rem; max-width: 46rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; padding: 1rem 1.25rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 30px rgb(43 47 54 / .18); font-size: 1rem; line-height: 1.5; }
+.consent p { flex: 1 1 18rem; margin: 0; }
+.consent div { display: flex; gap: .6rem; }
 .foot .fine { color: #c8ccd3; max-width: 46rem; }
 
 .doc { padding-block: clamp(2.5rem, 6vw, 5rem); }

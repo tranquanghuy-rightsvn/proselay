@@ -20,7 +20,7 @@ cpSync('static', 'dist', { recursive: true });
 
 const css = src('site.css');
 const demoCss = src('demo.css');
-const js = src('site.js');
+const js = src('consent.js') + src('site.js');
 const files = { css: `site.${hash(css)}.css`, demo: `demo.${hash(demoCss)}.css`, js: `site.${hash(js)}.js` };
 writeFileSync('dist/' + files.css, css);
 writeFileSync('dist/' + files.demo, demoCss);
@@ -39,12 +39,6 @@ function page({ path, title, description, body, home = false, head = '', index =
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P2GKKMLX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${attr(title)}</title>
 <meta name="description" content="${attr(description)}">
@@ -78,7 +72,7 @@ ${body}
 	<p class="logo"><img src="/icon.svg" alt="" width="28" height="28">Proselay</p>
 	<nav aria-label="Footer">
 		<a href="{{wporg}}">WordPress.org</a><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a href="{{forum}}">Support forum</a><a href="mailto:{{email}}">{{email}}</a>
-		<a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refund/">Refunds</a>
+		<a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refund/">Refunds</a><button type="button" data-cookie-settings hidden>Cookie settings</button>
 	</nav>
 	<p class="fine">Payments are handled by Freemius, our reseller. Proselay is an independent plugin and is not affiliated with WordPress, Anthropic, OpenAI or Google.</p>
 </div></footer>

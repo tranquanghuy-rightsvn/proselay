@@ -46,7 +46,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .hero figcaption { margin-top: 1rem; font-size: .925rem; line-height: 1.5; }
 
 /* Before/after: the "after" side is clipped along the same slash as the logo. */
-.cmp { --x: 25.2%; --slant: 4.5rem; position: relative; height: clamp(32rem, 74vh, 41rem); overflow: hidden; border-radius: 14px; background: #fff; color: #16181d; font-weight: 400; box-shadow: 0 1.25rem 3rem rgb(43 47 54 / .16); }
+.cmp { --x: 25%; --slant: 4.5rem; position: relative; height: clamp(32rem, 74vh, 41rem); overflow: hidden; border-radius: 14px; background: #fff; color: #16181d; font-weight: 400; box-shadow: 0 1.25rem 3rem rgb(43 47 54 / .16); }
 .cmp-side { position: absolute; inset: 0; overflow: hidden; background: #fff; }
 .cmp-pad { padding: clamp(1.25rem, 3vw, 2.25rem); zoom: .86; }
 .cmp-labels { display: flex; justify-content: space-between; margin-bottom: .35rem; font-weight: 800; }

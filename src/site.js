@@ -3,7 +3,7 @@
 
 	/* Before/after slider */
 	document.querySelectorAll('[data-cmp]').forEach(function (box) {
-		var range = box.querySelector('input'), end = 0, frame = 0;
+		var range = box.querySelector('input'), end = 31 /* the line rests 25% from the left */, frame = 0;
 		// The line runs a little past both edges, so each version can be seen in full despite the slant.
 		function show(v) { box.style.setProperty('--x', (v * 1.32 - 16) + '%'); }
 		function stop() { cancelAnimationFrame(frame); frame = 0; }

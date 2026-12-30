@@ -177,3 +177,9 @@ a { color: inherit; text-underline-offset: .2em; }
 }
 @media (max-width: 370px) { .top nav { display: none; } .top .logo { margin-right: auto; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+
+/* Examples of what a design can contain */
+.kinds { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 0 0 2.5rem; padding: 0; }
+.kinds li { margin: 0; padding: .5rem 1rem; border: 1px solid #d5d9df; border-radius: 8px; background: #fff; font-weight: 600; }
+.kinds .more { background: var(--gold); border-color: var(--gold); }
+.kinds-next { margin: 0 0 1.5rem; }

@@ -3,10 +3,30 @@
 
 	/* Before/after slider */
 	document.querySelectorAll('[data-cmp]').forEach(function (box) {
-		var range = box.querySelector('input');
-		function set() { box.style.setProperty('--x', range.value + '%'); }
-		range.addEventListener('input', set);
-		set(); // browsers may restore an earlier value on reload
+		var range = box.querySelector('input'), end = 0, frame = 0;
+		// The line runs a little past both edges, so each version can be seen in full despite the slant.
+		function show(v) { box.style.setProperty('--x', (v * 1.32 - 16) + '%'); }
+		function stop() { cancelAnimationFrame(frame); frame = 0; }
+		range.addEventListener('input', function () { stop(); show(+range.value); });
+		range.addEventListener('pointerdown', stop);
+		range.value = end; // browsers may restore an earlier value on reload
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { show(end); return; }
+
+		// Once, when it comes into view: start as the plain post and sweep into the designed one.
+		range.value = 100;
+		show(100);
+		var seen = new IntersectionObserver(function (entries) {
+			if (!entries[0].isIntersecting) return;
+			seen.disconnect();
+			var from = performance.now() + 900;
+			frame = requestAnimationFrame(function step(now) {
+				var t = Math.min(1, Math.max(0, (now - from) / 1700)), eased = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+				range.value = 100 + (end - 100) * eased;
+				show(100 + (end - 100) * eased);
+				if (t < 1) frame = requestAnimationFrame(step);
+			});
+		}, { threshold: .4 });
+		seen.observe(box);
 	});
 
 	/* Pro price and checkout links */

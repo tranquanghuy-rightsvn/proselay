@@ -2,7 +2,7 @@
 
 Last updated: 30 December 2026
 
-Trần Quang Huy, 85 Hói Kiểng 22, Ngũ Hành Sơn, Đà Nẵng, Vietnam ("we") is the controller of the personal data described here. Contact: support@proselay.com.
+Tran Quang Huy, 85 Hoi Kieng 22 Street, Ngu Hanh Son, Da Nang, Vietnam ("we") is the controller of the personal data described here. Contact: support@proselay.com.
 
 ## 1. What the plugin does with data on your site
 The plugin runs on your WordPress site. **It does not send your content or your visitors' data to us.**

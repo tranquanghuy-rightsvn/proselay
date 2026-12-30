@@ -2,7 +2,7 @@
 
 Last updated: 30 December 2026
 
-These terms apply to Proselay AI Article Designer, a WordPress plugin, and its paid edition ("Pro"), provided by Trần Quang Huy, 85 Hói Kiểng 22, Ngũ Hành Sơn, Đà Nẵng, Vietnam ("we", "us"). By downloading, installing or buying the plugin you agree to these terms.
+These terms apply to Proselay AI Article Designer, a WordPress plugin, and its paid edition ("Pro"), provided by Tran Quang Huy, 85 Hoi Kieng 22 Street, Ngu Hanh Son, Da Nang, Vietnam ("we", "us"). By downloading, installing or buying the plugin you agree to these terms.
 
 ## 1. The software and its license
 The plugin, including Pro, is licensed under the GNU General Public License, version 2 or later (GPL). Nothing in these terms limits your rights under the GPL.
@@ -44,4 +44,4 @@ We may update these terms. We will post the new version on this page with a new 
 These terms are governed by the laws of Vietnam, without affecting any mandatory consumer protection rights you have where you live.
 
 ## 12. Contact
-support@proselay.com · Trần Quang Huy, 85 Hói Kiểng 22, Ngũ Hành Sơn, Đà Nẵng, Vietnam
+support@proselay.com · Tran Quang Huy, 85 Hoi Kieng 22 Street, Ngu Hanh Son, Da Nang, Vietnam

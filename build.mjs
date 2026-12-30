@@ -32,7 +32,7 @@ const fill = (html) => html
 	.replaceAll('{{forum}}', SITE.forum)
 	.replaceAll('{{checkout}}', SITE.checkout);
 
-function page({ path, title, description, body, home = false, head = '', index = true }) {
+function page({ path, title, description, body, home = false, head = '', index = true, type = 'website' }) {
 	const url = SITE.url + path;
 	const nav = (href, label) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`;
 	const html = `<!doctype html>
@@ -43,7 +43,7 @@ function page({ path, title, description, body, home = false, head = '', index =
 <title>${attr(title)}</title>
 <meta name="description" content="${attr(description)}">
 ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">'}
-<meta property="og:type" content="website">
+<meta property="og:type" content="${type}">
 <meta property="og:site_name" content="Proselay">
 <meta property="og:title" content="${attr(title)}">
 <meta property="og:description" content="${attr(description)}">
@@ -62,7 +62,7 @@ ${head}</head>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 	<a class="logo" href="/"><img src="/icon.svg" alt="" width="32" height="32">Proselay</a>
-	<nav aria-label="Main">${nav('/#pro', 'Pro')}${nav('/#pricing', 'Pricing')}${nav('/docs/', 'Docs')}</nav>
+	<nav aria-label="Main">${nav('/#pro', 'Pro')}${nav('/#pricing', 'Pricing')}${nav('/docs/', 'Docs')}${nav('/blog/', 'Blog')}</nav>
 	<a class="btn small" href="{{wporg}}">Get it free</a>
 </div></header>
 <main id="main">
@@ -71,7 +71,7 @@ ${body}
 <footer class="foot"><div class="wrap">
 	<p class="logo"><img src="/icon.svg" alt="" width="28" height="28">Proselay</p>
 	<nav aria-label="Footer">
-		<a href="{{wporg}}">WordPress.org</a><a href="/docs/">Docs</a><a href="{{forum}}">Support forum</a><a href="mailto:{{email}}">{{email}}</a>
+		<a href="{{wporg}}">WordPress.org</a><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a href="{{forum}}">Support forum</a><a href="mailto:{{email}}">{{email}}</a>
 		<a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refund/">Refunds</a>
 	</nav>
 	<p class="fine">Payments are handled by Freemius, our reseller. Proselay is an independent plugin and is not affiliated with WordPress, Anthropic, OpenAI or Google.</p>
@@ -132,11 +132,38 @@ for (const [name, title, description, toc] of pages) {
 	page({ path: `/${name}/`, title, description, body: `<div class="wrap doc${toc ? ' has-toc' : ''}">${side}<article class="prose">${html}</article></div>` });
 }
 
+/* ---------- Blog ---------- */
+
+// Each post is written in WordPress, designed with Proselay, and exported as <slug>.html and <slug>.css.
+const posts = JSON.parse(src('blog/posts.json')).sort((a, b) => b.date.localeCompare(a.date));
+const day = (d) => `<time datetime="${d}">${new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })}</time>`;
+const blogBase = src('blog/base.css');
+for (const p of posts) {
+	const css = blogBase + src(`blog/${p.slug}.css`);
+	const file = `post.${hash(css)}.css`;
+	writeFileSync('dist/' + file, css);
+	const url = `${SITE.url}/blog/${p.slug}/`;
+	const data = {
+		'@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date,
+		mainEntityOfPage: url, image: SITE.url + '/img/og.png', author: { '@type': 'Organization', name: 'Proselay', url: SITE.url + '/' }, publisher: { '@type': 'Organization', name: 'Proselay', url: SITE.url + '/' },
+	};
+	page({
+		path: `/blog/${p.slug}/`, type: 'article', title: `${p.title} | Proselay`, description: p.description,
+		head: `<link rel="stylesheet" href="/${file}">\n<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`,
+		body: `<div class="wrap doc"><article class="post"><p class="fine"><a href="/blog/">Blog</a> · ${day(p.date)}${p.updated ? ` · Updated ${day(p.updated)}` : ''}</p><h1>${p.title}</h1>${src(`blog/${p.slug}.html`).replaceAll('viewbox=', 'viewBox=')}
+<aside class="post-end"><h2>Try it on one of your own posts</h2><p>Proselay is free for unlimited posts, with your own AI key. Your original post is kept.</p><p class="actions"><a class="btn" href="{{wporg}}">Get the free plugin</a><a class="btn ghost" href="/#video">Watch the 50 second demo</a></p></aside></article></div>`,
+	});
+}
+page({
+	path: '/blog/', title: 'Blog | Proselay', description: 'Practical guides to making WordPress posts easier to read. Every article is laid out with Proselay.',
+	body: `<div class="wrap doc"><div class="post"><h1>Blog</h1><p class="blog-intro">Practical guides to making WordPress posts easier to read. Every article here is laid out with Proselay.</p>${posts.map((p) => `<article class="entry"><h2><a href="/blog/${p.slug}/">${p.title}</a></h2><p>${p.description}</p><p class="fine">${day(p.date)}</p></article>`).join('')}</div></div>`,
+});
+
 page({
 	path: '/404.html', index: false, title: 'Page not found | Proselay', description: 'This page does not exist.',
 	body: '<div class="wrap doc"><article class="prose"><h1>This page does not exist</h1><p>The address may be mistyped, or the page has moved. Try the <a href="/">home page</a> or the <a href="/docs/">user guide</a>.</p></article></div>',
 });
 
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
-writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...pages.map((p) => `/${p[0]}/`)].map((p) => `<url><loc>${SITE.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...pages.map((p) => `/${p[0]}/`), '/blog/', ...posts.map((p) => `/blog/${p.slug}/`)].map((p) => `<url><loc>${SITE.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log('Built dist/');

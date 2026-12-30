@@ -170,7 +170,7 @@ a { color: inherit; text-underline-offset: .2em; }
 @media (max-width: 560px) {
 	.posts, .facts { grid-template-columns: minmax(0, 1fr); }
 	.crop { height: 32rem; }
-	.top nav a:first-child { display: none; }
+	.top nav a:first-child, .top nav a:last-child { display: none; }
 	.top .logo { font-size: 1.1rem; }
 	.top .wrap { gap: .6rem; }
 	.top nav { gap: .1rem; font-size: 1rem; }
@@ -188,3 +188,14 @@ a { color: inherit; text-underline-offset: .2em; }
 .kinds-next { margin: 0 0 1.5rem; }
 
 .demo-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid #d5d9df; border-radius: 12px; background: var(--silver); }
+
+/* Blog */
+.post { max-width: 37.5rem; margin: 0 auto; min-width: 0; }
+.post h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); margin: .75rem 0 1.75rem; }
+.blog-intro { font-size: 1.2rem; margin-bottom: 2.5rem; }
+.entry { border-top: 1px solid var(--line); padding: 2rem 0; }
+.entry h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
+.entry h2 a { text-decoration: none; }
+.entry h2 a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+.post-end { margin-top: 4rem; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: 14px; background: var(--silver); }
+.post-end h2 { font-size: 1.6rem; }

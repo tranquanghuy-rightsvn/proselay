@@ -1,5 +1,11 @@
 [
 	{
+		"slug": "wordpress-comparison-table-without-plugin",
+		"title": "How to Make a Comparison Table in WordPress Without a Plugin",
+		"description": "Use the built-in Table block, then turn off one default setting that splits words on phones. With test results, a simpler layout and a few lines of CSS.",
+		"date": "2027-01-01"
+	},
+	{
 		"slug": "how-to-make-wordpress-blog-posts-look-better",
 		"title": "How to Make WordPress Blog Posts Look Better",
 		"description": "Your sentences show which parts should be steps, a table or a callout, and which should stay plain text. A practical guide with a before and after example.",

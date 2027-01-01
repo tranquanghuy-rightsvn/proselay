@@ -1,0 +1,94 @@
+<div class="smc-root smc-p246">
+<p class="smc-lead">You can make a comparison table in WordPress with the Table block that is already in the editor. Put the options across the top, the things you compare down the side, and then change one setting: turn off <strong>Fixed width table cells</strong>. It is on by default, and in our test it was the reason tables with four or more columns broke words in half on a phone.</p>
+
+<h2>Build the table in five steps</h2>
+<ol class="smc-steps">
+<li><strong>Add the block.</strong> Type /table on an empty line, choose Table, and set the number of columns and rows. Count one extra column for the labels.</li>
+<li><strong>Turn on the header section.</strong> It is in the block settings on the right. Put the names of your options there.</li>
+<li><strong>Fill the first column with what you compare.</strong> Price, size, support. One thing per row.</li>
+<li><strong>Turn off Fixed width table cells.</strong> It is in the same settings panel.</li>
+<li><strong>Open the post on your phone.</strong> Look for split words and for columns that are cut off at the side.</li>
+</ol>
+
+<h2>Why the default setting breaks on phones</h2>
+<p>With fixed width on, every column gets the same share of the screen, whatever is in it. The <a href="https://wordpress.org/documentation/article/table-block/">WordPress documentation</a> says this has been the default since version 6.6. On a computer it looks tidy. On a phone, four equal columns are too narrow for a word like "Professional", so WordPress splits the word to make it fit.</p>
+<p>With fixed width off, each column is at least as wide as its longest word. If the columns no longer fit, the table scrolls sideways. That scrolling is already built into the block. The default setting just keeps it from ever being needed.</p>
+<p>Here is the same table on the same phone screen, first with the setting on, then with it off:</p>
+
+<div class="smc-pair">
+<figure class="smc-shot smc-bad">
+<span class="smc-tag">Problem</span>
+<img class="wp-image-244" alt="Four-column table on a phone with words split in half, such as Featur-e and Busine-ss" height="812" loading="lazy" src="/img/table-fixed-width-on.webp" width="660"/>
+<figcaption>Fixed width on, the default: words such as Storage, Backups and Professional are split.</figcaption>
+</figure>
+<figure class="smc-shot smc-good">
+<span class="smc-tag">Fix</span>
+<img class="wp-image-245" alt="The same table with whole words, the fourth column continuing past the edge of the screen" height="558" loading="lazy" src="/img/table-fixed-width-off.webp" width="660"/>
+<figcaption>Fixed width off: no split words, and the table scrolls sideways.</figcaption>
+</figure>
+</div>
+
+<h2>What we measured</h2>
+<p>We made one table of invented hosting plans and showed it with two to six columns, counting the label column. Then we counted the different words that were split across two lines on a screen 390 pixels wide, a common phone size.</p>
+<div class="smc-tablewrap">
+<table class="smc-table smc-results">
+<thead><tr><th>Columns</th><th>Fixed width on (default)</th><th>Fixed width off</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>No split words</td><td>No split words, fits</td></tr>
+<tr><td>3</td><td>No split words</td><td>No split words, fits</td></tr>
+<tr><td>4</td><td><span class="smc-count">9 split words</span></td><td>No split words, scrolls</td></tr>
+<tr><td>5</td><td><span class="smc-count">15 split words</span></td><td>No split words, scrolls</td></tr>
+<tr><td>6</td><td><span class="smc-count">20 split words</span></td><td>No split words, scrolls</td></tr>
+</tbody>
+</table>
+</div>
+<p>We used WordPress 7.2 with the Twenty Twenty-Five theme, and screens 360 and 412 pixels wide gave the same pattern. Your numbers will differ with your font size and your words, and some themes add their own table styles. Long words can also split in a three-column table, so check your own post.</p>
+
+<h2>More than two options? Try turning the table around</h2>
+<p>Scrolling is better than broken words, but the reader still cannot see everything at once. Nielsen Norman Group notes that for wordy tables <a href="https://www.nngroup.com/articles/mobile-tables/">only two columns may fit legibly</a> on a narrow phone. So count before you build. The usual layout needs one column per option, plus one for labels. Turned around, it needs one column per thing you compare, plus one for names.</p>
+<p>Say you compare five plans on storage and backups. The usual way takes six columns. Turned around, it takes three:</p>
+<div class="smc-tablewrap">
+<table class="smc-table">
+<thead><tr><th>Plan</th><th>Storage</th><th>Backups</th></tr></thead>
+<tbody>
+<tr><td>Starter</td><td>10 GB</td><td>Weekly</td></tr>
+<tr><td>Business</td><td>50 GB</td><td>Daily</td></tr>
+<tr><td>Professional</td><td>100 GB</td><td>Daily</td></tr>
+<tr><td>Enterprise</td><td>500 GB</td><td>Hourly</td></tr>
+<tr><td>Agency</td><td>Unlimited</td><td>Hourly</td></tr>
+</tbody>
+</table>
+</div>
+<p>With fixed width off, this version fitted our 390 pixel screen with no split words. On the 360 pixel screen it scrolled by about 10 pixels.</p>
+<p>If you have many options and many things to compare, neither direction fits. Cut the rows where every option has the same answer, because they do not help anyone choose. Or split the table in two, each with its own heading.</p>
+
+<h2>If the table must scroll, keep the labels in view</h2>
+<p>When a table slides sideways, the first column slides away with it, and "Daily" no longer says what is daily. A few lines of CSS pin that column. Select the table, open Advanced in the block settings, and type keep-first under Additional CSS class(es). Then add this to your site's additional CSS:</p>
+<pre class="smc-code"><code>.keep-first td:first-child,
+.keep-first th:first-child {
+  position: sticky;
+  left: 0;
+  background: #fff;
+}</code></pre>
+<p>Change #fff to your page colour if it is not white. In our test the label column stayed in place while the rest moved. Keep the labels short, because a pinned column takes up room the whole time.</p>
+
+<h2>When the Table block is not enough</h2>
+<p>Use a table plugin if readers need to sort, filter or search, or if the same table appears in many posts and you want to edit it once. For one table in one post, the block is enough.</p>
+<p>If the comparison is still sitting in your paragraphs, there is a step before all this: spotting it. Our guide to <a href="/blog/how-to-make-wordpress-blog-posts-look-better/">which parts of a post should be a table, steps or plain text</a> shows what to look for. Proselay, the free plugin we make, can also do that part: AI reads the post and lays it out, tables included, using your own AI key. This article was laid out with it, plus a small fix to the headings by hand. Check every number in a table made by AI against your original text.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="smc-faq">
+<details>
+<summary>Where is the Fixed width table cells setting?</summary>
+<p>Click the table, then open the Block tab in the right sidebar. It is under Settings, next to the switches for the header and footer sections.</p>
+</details>
+<details>
+<summary>Do I have to change it in old posts?</summary>
+<p>Only where a table looks wrong on a phone. The setting belongs to each table, so changing one does not touch the others. Start with the posts that get the most visitors.</p>
+</details>
+<details>
+<summary>How many options should one table compare?</summary>
+<p>Nielsen Norman Group suggests a fixed table for <a href="https://www.nngroup.com/articles/comparison-tables/">fewer than five items</a>. With more, help readers narrow the list first.</p>
+</details>
+</div>
+</div>

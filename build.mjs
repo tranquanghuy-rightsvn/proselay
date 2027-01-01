@@ -88,7 +88,7 @@ ${body}
 /* ---------- Home ---------- */
 
 const homeTitle = 'Proselay: AI article designer for WordPress';
-const homeDescription = 'A WordPress plugin that turns plain posts into designed articles, with the photos, videos, sliders and layouts you ask for. Free for unlimited posts, with your own AI key.';
+const homeDescription = 'A WordPress plugin that turns plain posts into visual articles that are easier to read. AI designs each one around its content, with no templates. Free, with your own AI key.';
 const home = src('home.html');
 // The questions on the page are also the structured data, so the two cannot drift apart.
 const text = (s) => fill(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();

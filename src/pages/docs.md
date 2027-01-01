@@ -1,6 +1,6 @@
 # User guide
 
-Proselay AI Article Designer turns WordPress posts into visually designed articles (timelines, comparison tables, card grids, sliders, stat blocks, FAQ accordions) with an AI you choose, and writes new SEO posts with photos.
+Proselay AI Article Designer turns WordPress posts into visual articles, to raise their quality, make them easier to read and indirectly support your SEO. The AI you choose designs each post around its content, with no templates and no fixed list of blocks: if you can describe a layout, you can ask for it. Proselay Pro also writes new SEO posts with photos.
 
 ## 1. Install and connect an AI provider
 
